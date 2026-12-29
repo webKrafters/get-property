@@ -1,0 +1,20 @@
+name: README Badge CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'Optional comma- or newline-separated list of target files (defaults to readme.(md|txt))'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  badge:
+    uses: webkrafters/.github/.github/workflows/reusable-badge.yml@master
+    with:
+      files: ${{ inputs.files }}
+    secrets:
+      BADGE_APP_PRIVATE_KEY: ${{ secrets.BADGE_APP_PRIVATE_KEY }}
