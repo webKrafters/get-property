@@ -313,7 +313,7 @@ describe( 'getProperty(...)', () => {
 	} );
 
 	test( 'returns undefined immediately on reverse access error', () => {
-		expect( getProperty({ 0: { name: 'one' } }, '[-1].name' ).value ).toBeUndefined();
+		expect( getProperty({ 0: { name: 'one' } }, '[ -1 ].name' ).value ).toBeUndefined();
 	} );
 
 	test( 'runs complex reverse array based access', () => {
@@ -363,9 +363,9 @@ describe( 'getProperty(...)', () => {
 
 		test( 'resolves global SymbolFor(...) and local Symbol(...) keys in dot, bracket, and direct symbol paths', () => {
 			expect( getProperty( symObj, 'user.SymbolFor(app.user.id)' ).value ).toBe( 42 );
-			expect( getProperty( symObj, 'user[SymbolFor(app.user.id)]' ).value ).toBe( 42 );
+			expect( getProperty( symObj, 'user[ SymbolFor(app.user.id) ]' ).value ).toBe( 42 );
 			expect( getProperty( symObj, 'user.Symbol(meta).active' ).value ).toBe( true );
-			expect( getProperty( symObj, 'user[Symbol(meta)].active' ).value ).toBe( true );
+			expect( getProperty( symObj, 'user[ Symbol(meta) ].active' ).value ).toBe( true );
 			expect( getProperty( symObj, 'user.Symbol(meta)' ).key ).toBe( LOCAL_META );
 			expect( getProperty( symObj, LOCAL_META ).value ).toBe( 'top-local' );
 			expect( getProperty( symObj, GLOBAL_ID ).value ).toBe( 'top-global' );
@@ -375,12 +375,12 @@ describe( 'getProperty(...)', () => {
 		test( 'resolves single/double quoted and bracketed keys interchangeably', () => {
 			expect( getProperty( symObj, 'user."x.y"' ).value ).toBe( 'dotted-val' );
 			expect( getProperty( symObj, "user.'x.y'" ).value ).toBe( 'dotted-val' );
-			expect( getProperty( symObj, 'user["x.y"]' ).value ).toBe( 'dotted-val' );
-			expect( getProperty( symObj, "user['x.y']" ).value ).toBe( 'dotted-val' );
-			expect( getProperty( symObj, 'user[user-id]' ).value ).toBe( 'bracketed-val' );
-			expect( getProperty( symObj, 'user["user-id"]' ).value ).toBe( 'bracketed-val' );
-			expect( getProperty( symObj, "user['user-id']" ).value ).toBe( 'bracketed-val' );
-			expect( getProperty( symObj, 'user[literal-bracket]' ).value ).toBe( 'exact-bracket-val' );
+			expect( getProperty( symObj, 'user[ "x.y" ]' ).value ).toBe( 'dotted-val' );
+			expect( getProperty( symObj, "user[ 'x.y' ]" ).value ).toBe( 'dotted-val' );
+			expect( getProperty( symObj, 'user[ user-id ]' ).value ).toBe( 'bracketed-val' );
+			expect( getProperty( symObj, 'user[ "user-id" ]' ).value ).toBe( 'bracketed-val' );
+			expect( getProperty( symObj, "user[ 'user-id' ]" ).value ).toBe( 'bracketed-val' );
+			expect( getProperty( symObj, 'user[ literal-bracket ]' ).value ).toBe( 'exact-bracket-val' );
 			expect( getProperty( symObj, 'user["literal-bracket"]' ).value ).toBe( 'exact-bracket-val' );
 			expect( getProperty( symObj, 'user["single-bracketed"]' ).value ).toBe( 'alt-bracket-val' );
 			expect( getProperty( symObj, "user['single-bracketed']" ).value ).toBe( 'alt-bracket-val' );
@@ -391,9 +391,9 @@ describe( 'getProperty(...)', () => {
 			expect( getProperty( symObj, "user.'double-quoted'" ).value ).toBe( 'dq-val' );
 			expect( getProperty( symObj, 'user."single-quoted"' ).value ).toBe( 'sq-val' );
 			expect( getProperty( symObj, 'user."missing.key"' ).exists ).toBe( false );
-			expect( getProperty( symObj, "user['missing.bracket']" ).exists ).toBe( false );
-			expect( getProperty( symObj, 'user["missing.bracket"]' ).exists ).toBe( false );
-			expect( getProperty( symObj, 'user[missing-key]' ).exists ).toBe( false );
+			expect( getProperty( symObj, "user[ 'missing.bracket' ]" ).exists ).toBe( false );
+			expect( getProperty( symObj, 'user[ "missing.bracket" ]' ).exists ).toBe( false );
+			expect( getProperty( symObj, 'user[ missing-key ]' ).exists ).toBe( false );
 		} );
 	} );
 
