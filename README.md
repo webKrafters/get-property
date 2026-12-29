@@ -1,4 +1,5 @@
 
+# get-property
 <p align="center">
 	<a href="https://typescriptlang.org">
 		<img alt="TypeScript" src="https://badgen.net/badge/icon/typescript?icon=typescript&label">
@@ -11,31 +12,38 @@
 	</a>
 	<img alt="NPM" src="https://img.shields.io/npm/l/@webkrafters/get-property">
 	<img alt="Maintenance" src="https://img.shields.io/maintenance/yes/2032">
-	<img alt="build size" src="https://img.shields.io/bundlephobia/minzip/@webkrafters/get-property?label=bundle%20size">
+	<img src="https://img.shields.io/badge/minzipped size-1.95%20kB-blue"
+		alt="minzipped size"
+		data-src="https://img.shields.io/badge/minzipped size-{wk-badge-encode-size}-blue"
+	>
 	<a href="https://www.npmjs.com/package/@webKrafters/get-property">
 		<img alt="Downloads" src="https://img.shields.io/npm/dt/@webkrafters/get-property.svg">
 	</a>
-	<img alt="GitHub package.json version" src="https://img.shields.io/github/package-json/v/webKrafters/get-property">
+	<img alt="GitHub package.json version" src="https://img.shields.io/github/package-json/v/webKrafters/get-property?color=blue">
 </p>
 
-# get-property
 <ul>
 	<li>Gets an object containing value and search feedback info matching a property path.</li>
-	<li>Recognizes negative array indexing.</li>
+	<li>Recognizes negative array indexing (e.g., <code>-1</code>, <code>-3</code>).</li>
+	<li>Supports global and local <code>Symbol</code> keys (<code>SymbolFor(...)</code>, <code>Symbol(...)</code>, and <code>symbol</code> primitives).</li>
+	<li>Supports single/double quoted segments, non-integer bracket keys, and nested bracket sub-paths.</li>
 </ul>
 
-<p><b>Name:</b> get-property</p>
+<p><b>Name:</b> @webkrafters/get-property</p>
 <p>
 	<b>Install:</b><br />
-	npm i -S @webkrafters/get-property<br />
-	npm insall -save-dev @webkrafters/get-property<br />
+	<code>npm i -S @webkrafters/get-property</code><br />
+	<code>npm i -D @webkrafters/get-property</code>
 </p>
 
-## Usage:
+## Usage
 
-```jsx
-import getProperties from '@webkrafters/get-property';
-const property = getProperties(data, path, defaultValue?); // => PropertyInfo
+```ts
+import getProperty from '@webkrafters/get-property';
+const property = getProperty(
+	data, path, defaultValue?
+);
+// => PropertyInfo
 ```
 
 ## Parameters:
@@ -63,11 +71,14 @@ const property = getProperties(data, path, defaultValue?); // => PropertyInfo
 				<code>'friends.-3.name.last'</code>,<br />
 				<code>'friends.[-3].name.last'</code>,<br />
 				<code>['friends', -3, 'name', 'last']</code><br />
-				Negative indexes are allowed.
+				<code>'user.SymbolFor(app.id)'</code><br />
+				<code>'user[Symbol(meta)].active'</code><br />
+				<code>'user."x.y"' or 'user[user-id]'</code><br />
+				Negative array indexes, quoted keys, non-integer bracket keys, and Symbols are supported.
 			</td>
 			<td>
 				Integer<br />
-				String<br />
+				String | Boxed String<br />
 				Symbol<br />
 				Array&lt;Integer|String|Symbol&gt;
 			</td>
@@ -80,10 +91,10 @@ const property = getProperties(data, path, defaultValue?); // => PropertyInfo
 				<i>[optional]</i>
 			</td>
 			<td>
-				Value property to return if data at property path is either not found or <code>null</code> or <code>undefined</code>.
+				Fallback value returned in PropertyInfo.value when the target property is not found or <code>null</code> or <code>undefined</code>.
 			</td>
 			<td>Any</td>
-			<td>Undefined</td>
+			<td>undefined</td>
 		</tr>
 	</tbody>
 </table>
@@ -101,21 +112,21 @@ const property = getProperties(data, path, defaultValue?); // => PropertyInfo
 			<td>1.</td>
 			<td><b>_value</b></td>
 			<td>
-				Actual value found at the property path. It is <code>undefined</code> if none found.
+				Actual value found at the property path. Set to <code>undefined</code> if none found.
 			</td>
 			<td>Any</td>
 		</tr>
 		<tr>
 			<td>2.</td>
 			<td><b>exists</b></td>
-			<td>True if property path found.</td>
+			<td>true if property path exists on source.</td>
 			<td>Boolean</td>
 		</tr>
 		<tr>
 			<td>3.</td>
 			<td><b>index</b></td>
 			<td>
-				Sanitized key corresponding to an index if the parent is an array and and the current key is alphanumeric integer.
+				Sanitized non-negative array index when the parent is an array and the current key is an integer; otherwise <code>NaN</code>.
 			</td>
 			<td>Integer</td>
 		</tr>
@@ -123,7 +134,7 @@ const property = getProperties(data, path, defaultValue?); // => PropertyInfo
 			<td>4.</td>
 			<td><b>isSelf</b></td>
 			<td>
-				True if property path is pointing at the <code>source</code> argument. This occurs when <code>path</code> argument is either undefined or an empty array.
+				true when path points to the root <code>source</code> argument (i.e. <code>path</code> is <code>undefined</code>, <code>''</code> or <code>[]</code>).
 			</td>
 			<td>Boolean</td>
 		</tr>
@@ -131,30 +142,32 @@ const property = getProperties(data, path, defaultValue?); // => PropertyInfo
 			<td>5.</td>
 			<td><b>key</b></td>
 			<td>
-				The final key in the <code>path</code> argument list.
+				The final resolved key in the <code>path</code> argument list.
 			</td>
 			<td>
 				Integer<br />
 				String<br />
-				Symbol
+				Symbol<br />
+				<code>undefined</code>
 			</td>
 		</tr>
 		<tr>
 			<td>6.</td>
 			<td><b>source</b></td>
 			<td>
-				Reference to the node within the <code>source</code> argument containing the property data. Will be <code>undefined</code> if property was not found.
+				Reference to the parent node within <code>source</code>  containing the target property or <code>undefined</code> if traversal stopped earlier or <code>isSelf</code> is true.
 			</td>
 			<td>
 				Array<br />
-				Object
+				Object<br />
+				<code>undefined</code>
 			</td>
 		</tr>
 		<tr>
 			<td>7.</td>
 			<td><b>trail</b></td>
 			<td>
-				Property path segment representing the farthest valid property/sub property path found.
+				Property path segments representing the farthest valid property/sub property path found.
 			</td>
 			<td>Array&lt;Integer|String|Symbol&gt;</td>
 		</tr>
@@ -162,17 +175,31 @@ const property = getProperties(data, path, defaultValue?); // => PropertyInfo
 			<td>8.</td>
 			<td><b>value</b></td>
 			<td>
-				Value returned. May contain <code>defaultValue</code> if found value is either not found or <code>null</code> or <code>undefined</code>
+				Value returned. Contains <code>defaultValue</code> when _value is <code>null</code>, <code>undefined</code>, or not found.
 			</td>
-			<td>Any</td>
+			<td>any</td>
 		</tr>
 	</tbody>
 </table>
 
-## Example:
-### A successful query:
-```jsx
-import getProperties from '@webkrafters/get-property';
+
+## Examples:
+
+
+### 1. Standard & Negative Index Query
+
+```ts
+import getProperty from '@webkrafters/get-property';
+
+const source = {
+	registered: {
+		time: new Date(),
+		timezone: 'Eastern Time'
+	},
+	tags: [
+		'test', 'foo', 'bar', 'baz', 'boo', 'tap', 'bak'
+	]
+};
 
 const source = {
     address: {
@@ -188,48 +215,82 @@ const source = {
         time: new Date(),
         timezone: 'Eastern Time'
     },
-    tags: [ 'test', 'foo', 'bar', 'baz', 'boo', 'tap', 'bak' ]
+    tags: [ 
+		'test',
+		'foo',
+		'bar',
+		'baz',
+		'boo',
+		'tap',
+		'bak'
+	]
 };
 
-const property = getProperties(
+const property = getProperty(
 	source,
 	'registered.timezone',
 	'Mountain Time'
 );
-// returns property info object => {
-// 	_value: 'Eastern Time',
-// 	exists: true,
-// 	index: NaN,
-// 	isSelf: false,
-// 	key: 'timezone',
-// 	source: {
-// 	    time: new Date(),
-// 	    timezone: 'Eastern Time'
+// => {
+//	_value: 'Eastern Time',
+//	exists: true,
+//	index: NaN,
+//	isSelf: false,
+//	key: 'timezone',
+//	source: {
+// 		time: Date,
+// 		timezone: 'Eastern Time'
 // 	},
-// 	trail: [ 'registered', 'timezone' ],
-// 	value: 'Eastern Time'
+//	trail: [ 'registered', 'timezone' ],
+//	value: 'Eastern Time'
 // }
+
+getProperty( source, 'tags[-2]' ).value;
+// => 'tap'
 ```
 
-## Example:
-### An unsuccessful query.
-```jsx
-// USING SAME SOURCE OBJECT AS ABOVE USAGE
-// ---------------------------------------
-const property = getProperties(
+### 2. Symbols, Quoted Keys & Non-Integer Brackets
+
+```ts
+const LOCAL_META = Symbol( 'meta' );
+const GLOBAL_ID = Symbol.for( 'app.user.id' );
+const data = {
+	user: {
+		[ GLOBAL_ID ]: 42,
+		[ LOCAL_META ]: {
+			verified: true
+		},
+		'x.y': 'dotted-value',
+		'user-id': 'bracketed-value'
+	}
+};
+getProperty( data, 'user.SymbolFor(app.user.id)' ).value;
+// => 42
+getProperty( data, 'user[Symbol(meta)].verified' ).value;
+// => true
+getProperty( data, 'user."x.y"' ).value;
+// => 'dotted-value'
+getProperty( data, 'user[user-id]' ).value;
+// => 'bracketed-value'
+```
+
+### 3. Unsuccessful Query with Fallback `defaultValue`
+
+```ts
+const property = getProperty(
 	source,
 	'matrix[1][0][8]',
 	'n.a.'
 );
-// returns property info object => {
-// 	_value: undefined,
-// 	exists: false,
-// 	index: 8,
-// 	isSelf: false,
-// 	key: '8',
-// 	source: [ 4, 1, 9 ],
-// 	trail: [ 'matrix', 1, 0 ],
-// 	value: 'n.a.'
+// => {
+//   _value: undefined,
+//   exists: false,
+//   index: 8,
+//   isSelf: false,
+//   key: '8',
+//   source: [ 4, 1, 9 ],
+//   trail: [ 'matrix', 1, 0 ],
+//   value: 'n.a.'
 // }
 ```
 

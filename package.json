@@ -1,6 +1,6 @@
 {
   "author": {
-    "email": "stephen.isienyi@webkrafting.com",
+    "email": "stephen.isienyi@webkrafters.tech",
     "name": "Stephen Isienyi"
   },
   "bugs": {
@@ -19,6 +19,7 @@
     "@babel/preset-env": "^7.20.2",
     "@types/jest": "^29.5.12",
     "@types/node": "^20.13.0",
+    "@webkrafters/path-dotize": "^0.2.1",
     "babel-loader": "^8.2.5",
     "eslint": "^8.29.0",
     "eslint-config-standard": "^16.0.2",
@@ -45,6 +46,9 @@
   "license": "MIT",
   "main": "dist/index.js",
   "name": "@webkrafters/get-property",
+  "peerDependencies": {
+    "@webkrafters/path-dotize": ">= 0.2.1"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -60,5 +64,5 @@
     "test:watch": "jest --updateSnapshot --watchAll"
   },
   "types": "dist/index.d.ts",
-  "version": "2.0.0"
+  "version": "2.1.0-alpha.0"
 }
