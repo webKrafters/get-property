@@ -19,7 +19,7 @@
 	<a href="https://www.npmjs.com/package/@webKrafters/get-property">
 		<img alt="Downloads" src="https://img.shields.io/npm/dt/@webkrafters/get-property.svg">
 	</a>
-	<img alt="GitHub package.json version" src="https://img.shields.io/github/package-json/v/webKrafters/get-property?color=blue">
+	<img alt="GitHub package.json version" src="https://img.shields.io/github/package-json/v/webKrafters/get-property">
 </p>
 
 <ul>
@@ -40,9 +40,7 @@
 
 ```ts
 import getProperty from '@webkrafters/get-property';
-const property = getProperty(
-	data, path, defaultValue?
-);
+const property = getProperty( data, path, defaultValue? );
 // => PropertyInfo
 ```
 
@@ -192,16 +190,6 @@ const property = getProperty(
 import getProperty from '@webkrafters/get-property';
 
 const source = {
-	registered: {
-		time: new Date(),
-		timezone: 'Eastern Time'
-	},
-	tags: [
-		'test', 'foo', 'bar', 'baz', 'boo', 'tap', 'bak'
-	]
-};
-
-const source = {
     address: {
         city: 'Test City',
         state: 'My Province'
@@ -216,21 +204,11 @@ const source = {
         timezone: 'Eastern Time'
     },
     tags: [ 
-		'test',
-		'foo',
-		'bar',
-		'baz',
-		'boo',
-		'tap',
-		'bak'
-	]
+        'test', 'foo', 'bar', 'baz', 'boo', 'tap', 'bak'
+    ]
 };
 
-const property = getProperty(
-	source,
-	'registered.timezone',
-	'Mountain Time'
-);
+const property = getProperty( source, 'registered.timezone', 'Mountain Time' );
 // => {
 //	_value: 'Eastern Time',
 //	exists: true,
@@ -245,7 +223,7 @@ const property = getProperty(
 //	value: 'Eastern Time'
 // }
 
-getProperty( source, 'tags[-2]' ).value;
+getProperty( source, 'tags[ -2 ]' ).value;
 // => 'tap'
 ```
 
@@ -255,33 +233,29 @@ getProperty( source, 'tags[-2]' ).value;
 const LOCAL_META = Symbol( 'meta' );
 const GLOBAL_ID = Symbol.for( 'app.user.id' );
 const data = {
-	user: {
-		[ GLOBAL_ID ]: 42,
-		[ LOCAL_META ]: {
-			verified: true
-		},
-		'x.y': 'dotted-value',
-		'user-id': 'bracketed-value'
-	}
+    user: {
+        [ GLOBAL_ID ]: 42,
+        [ LOCAL_META ]: {
+            verified: true
+        },
+        'x.y': 'dotted-value',
+        'user-id': 'bracketed-value'
+    }
 };
 getProperty( data, 'user.SymbolFor(app.user.id)' ).value;
 // => 42
-getProperty( data, 'user[Symbol(meta)].verified' ).value;
+getProperty( data, 'user[ Symbol(meta) ].verified' ).value;
 // => true
 getProperty( data, 'user."x.y"' ).value;
 // => 'dotted-value'
-getProperty( data, 'user[user-id]' ).value;
+getProperty( data, 'user[ user-id ]' ).value;
 // => 'bracketed-value'
 ```
 
 ### 3. Unsuccessful Query with Fallback `defaultValue`
 
 ```ts
-const property = getProperty(
-	source,
-	'matrix[1][0][8]',
-	'n.a.'
-);
+const property = getProperty( source, 'matrix[1][0][8]', 'n.a.' );
 // => {
 //   _value: undefined,
 //   exists: false,
