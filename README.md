@@ -192,17 +192,7 @@ const property = getProperty(
 import getProperty from '@webkrafters/get-property';
 
 const source = {
-	registered: {
-		time: new Date(),
-		timezone: 'Eastern Time'
-	},
-	tags: [
-		'test', 'foo', 'bar', 'baz', 'boo', 'tap', 'bak'
-	]
-};
-
-const source = {
-    address: {
+	address: {
         city: 'Test City',
         state: 'My Province'
     },
