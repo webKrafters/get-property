@@ -29,9 +29,9 @@
 	<li>Supports single/double quoted segments, non-integer bracket keys, and nested bracket sub-paths.</li>
 	<li>
 		Supports spaces between keys to aid client DX e.g.<br />
-		&nbsp&nbsp;&nbsp;&nbsp;&nbsp&nbsp;&nbsp;&nbsp;<code>friends[ 0 ].name.first</code><br />
-		&nbsp&nbsp;&nbsp;&nbsp;&nbsp&nbsp;&nbsp;&nbsp;<code>friends [ 0 ] . name . first</code><br />
-		&nbsp&nbsp;&nbsp;&nbsp;&nbsp&nbsp;&nbsp;&nbsp;<code>friends . 0 . name . first</code><br />
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>friends[ 0 ].name.first</code><br />
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>friends [ 0 ] . name . first</code><br />
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>friends . 0 . name . first</code><br />
 		etc.
 	</li>
 </ul>
