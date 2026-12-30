@@ -27,6 +27,13 @@
 	<li>Recognizes negative array indexing (e.g., <code>-1</code>, <code>-3</code>).</li>
 	<li>Supports global and local <code>Symbol</code> keys (<code>SymbolFor(...)</code>, <code>Symbol(...)</code>, and <code>symbol</code> primitives).</li>
 	<li>Supports single/double quoted segments, non-integer bracket keys, and nested bracket sub-paths.</li>
+	<li>
+		Supports spaces between keys to aid client DX e.g.<br />
+		&nbsp&nbsp;&nbsp;&nbsp;&nbsp&nbsp;&nbsp;&nbsp;<code>friends[ 0 ].name.first</code><br />
+		&nbsp&nbsp;&nbsp;&nbsp;&nbsp&nbsp;&nbsp;&nbsp;<code>friends [ 0 ] . name . first</code><br />
+		&nbsp&nbsp;&nbsp;&nbsp;&nbsp&nbsp;&nbsp;&nbsp;<code>friends . 0 . name . first</code><br />
+		etc.
+	</li>
 </ul>
 
 <p><b>Name:</b> @webkrafters/get-property</p>
