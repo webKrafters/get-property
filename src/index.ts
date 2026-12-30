@@ -26,37 +26,37 @@ const CLOSE_BRK = 93; // ']'
  * An extension of the lodash.get function.
  * @see lodash.get documentation
  */
-function getProperty<V = unknown>(
+export function getProperty<V = unknown>(
 	source : unknown,
 	path? : Array<KeyType | String>,
 	defaultValue? : V
 ) : PropertyInfo<V>;
-function getProperty<V = unknown>(
+export function getProperty<V = unknown>(
 	source : unknown,
 	path? : symbol,
 	defaultValue? : V
 ) : PropertyInfo<V>;
-function getProperty<V = unknown>(
+export function getProperty<V = unknown>(
 	source : unknown,
 	path? : string,
 	defaultValue? : V
 ) : PropertyInfo<V>;
-function getProperty<V = unknown>(
+export function getProperty<V = unknown>(
 	source : unknown,
 	path? : String,
 	defaultValue? : V
 ) : PropertyInfo<V>;
-function getProperty<V = unknown>(
+export function getProperty<V = unknown>(
 	source : unknown,
 	path? : number,
 	defaultValue? : V
 ) : PropertyInfo<V>;
-function getProperty<V = unknown>(
+export function getProperty<V = unknown>(
 	source : unknown,
 	path? : PathInput, 
 	defaultValue? : V
 ) : PropertyInfo<V>;
-function getProperty<V = unknown>(
+export function getProperty<V = unknown>(
 	source : unknown,
 	path? : any,
 	defaultValue? : V
